@@ -1,0 +1,2 @@
+# TARGET_QUEUE: "FCCS_SGF_TBU_StoreStructureV1"
+- "ingka.sgf.sys/businessUnit/baseloadStoreWHMTopology-sequence/created/V1/*/SAG/*/STO/{STORE}"

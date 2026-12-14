@@ -1,0 +1,3 @@
+# REPLACE_SUBSCRIPTIONS_OF: "SCX_STO_{STORE}_TRANSACTIONAL_CONSUMER_V1_Q"
+- "ingka.ffl.ado/item/measure/sync/V1/GL/*/ALL/{COUNTRY}"
+- "ingka.ffl.ado/item/measure/sync/V1/GL/*/SCX-STO-{STORE}/{COUNTRY}"

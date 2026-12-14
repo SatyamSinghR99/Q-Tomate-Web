@@ -1,0 +1,24 @@
+- name: "SCX_STO_{STORE}_RELEASE_ORDER_CONSUMER_V1_DMQ"
+  accessType: "non-exclusive"
+  maxMsgSpoolUsage: 5000
+  owner: "scx-sa-gke-prod"
+  permission: "no-access"
+  maxRedeliveryCount: 10
+  respectTtlEnabled: true
+  maxTtl: 864000
+  subscriptions: []
+- name: "SCX_STO_{STORE}_RELEASE_ORDER_CONSUMER_V1_Q"
+  accessType: "non-exclusive"
+  maxMsgSpoolUsage: 5000
+  owner: "scx-sa-gke-prod"
+  permission: "no-access"
+  deadMsgQueue: "SCX_STO_{STORE}_RELEASE_ORDER_CONSUMER_V1_DMQ"
+  maxRedeliveryCount: 10
+  subscriptions:
+  #OM-pickOrder ingka.isom.sys/pickOrder/full/{Action}/v1/{Compartment}/ISOM/{Country}/{BUType}/{BUCode}/{Environment}
+    - "ingka.isom.sys/pickOrder/full/create/v1/*/ISOM/*/STO/{STORE}/>"
+    - "ingka.isom.sys/pickOrder/full/cancel/v1/*/ISOM/*/STO/{STORE}/>"
+    - "ingka.isom.sys/pickOrder/full/modify/v1/*/ISOM/*/STO/{STORE}/>"
+    - "ingka.isom.sys/pickOrder/full/create/v1/*/OSOT/*/STO/{STORE}/>"
+    - "ingka.isom.sys/pickOrder/full/cancel/v1/*/OSOT/*/STO/{STORE}/>"
+    - "ingka.isom.sys/pickOrder/full/modify/v1/*/OSOT/*/STO/{STORE}/>"

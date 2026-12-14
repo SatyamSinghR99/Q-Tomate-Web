@@ -1,0 +1,22 @@
+- name: "SCX_STO_{STORE}_FOE_PICK_ORDER_CONSUMER_V1_DMQ"
+  accessType: "non-exclusive"
+  maxMsgSpoolUsage: 5000
+  owner: "scx-sa-gke-prod"
+  permission: "no-access"
+  maxRedeliveryCount: 10
+  respectTtlEnabled: true
+  maxTtl: 864000
+  subscriptions: []
+- name: "SCX_STO_{STORE}_FOE_PICK_ORDER_CONSUMER_V1_Q"
+  accessType: "non-exclusive"
+  maxMsgSpoolUsage: 5000
+  owner: "scx-sa-gke-prod"
+  permission: "no-access"
+  deadMsgQueue: "SCX_STO_{STORE}_FOE_PICK_ORDER_CONSUMER_V1_DMQ"
+  maxRedeliveryCount: 10
+  subscriptions:
+  #FOE-pickOrder ingka.foe.sys/pickOrder/full/CREATE/3.0/{compartment}/ORDEXE/{country}/{buType}/{buCode}
+    - "ingka.foe.sys/pickOrder/full/CREATE/3.0/*/ORDEXE/*/STO/{STORE}"
+    - "ingka.foe.sys/pickOrder/full/CANCEL/1.0/*/ORDEXE/*/STO/{STORE}"
+    - "ingka.foe.sys/pickOrder/full/CREATE/3.0/*/OSOT/*/STO/{STORE}"
+    - "ingka.foe.sys/pickOrder/full/CANCEL/1.0/*/OSOT/*/STO/{STORE}"
